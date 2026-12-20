@@ -13,14 +13,14 @@
   <div class="auth-card">
     <div class="brand"><div class="brand-mark">N</div><div><b>NEXUS</b><small>WIREGUARD CONTROL</small></div></div>
     <div class="eyebrow">SECURE ACCESS</div><h1>مدیریت اتصال‌ها،<br><span>ساده و متمرکز.</span></h1>
-    <p class="muted">برای ورود به پنل یا ساخت حساب مدیریتی، ایمیل و رمز عبور را وارد کن.</p>
+    <p class="muted">برای ورود آزمایشی، نام کاربری و رمز عبور تستی را وارد کن.</p>
     <form id="authForm">
-      <label>ایمیل<input id="email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
-      <label>رمز عبور<input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="حداقل ۶ کاراکتر"></label>
-      <div class="auth-actions"><button class="btn primary" type="submit" id="loginBtn">ورود</button><button class="btn ghost" type="button" id="signupBtn">ساخت حساب</button></div>
+      <label>نام کاربری<input id="email" type="text" autocomplete="username" required placeholder="نام کاربری آزمایشی"></label>
+      <label>رمز عبور<input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="رمز آزمایشی"></label>
+      <div class="auth-actions"><button class="btn primary" type="submit" id="loginBtn">ورود</button><button class="btn ghost" type="button" id="signupBtn">اطلاعات ورود</button></div>
     </form>
     <div id="authMessage" class="message"></div>
-    <p class="tiny">این پنل فعلاً برای ساخت و نگهداری پروفایل و فایل کانفیگ اولیه است؛ اتصال واقعی پس از افزودن سرور فعال می‌شود.</p>
+    <p class="tiny">نسخه آزمایشی بدون Supabase؛ اطلاعات این مرورگر به‌صورت محلی ذخیره می‌شود. اتصال واقعی پس از افزودن سرور فعال می‌شود.</p>
   </div>
 </div>
 <div id="appView" class="app hidden">
