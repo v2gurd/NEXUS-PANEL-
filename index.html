@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d16"><title>NEXUS WireGuard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="ambient"></div>
+<div id="authView" class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand"><div class="brand-mark">N</div><div><b>NEXUS</b><small>WIREGUARD CONTROL</small></div></div>
+    <div class="eyebrow">SECURE ACCESS</div><h1>مدیریت اتصال‌ها،<br><span>ساده و متمرکز.</span></h1>
+    <p class="muted">برای ورود به پنل یا ساخت حساب مدیریتی، ایمیل و رمز عبور را وارد کن.</p>
+    <form id="authForm">
+      <label>ایمیل<input id="email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+      <label>رمز عبور<input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="حداقل ۶ کاراکتر"></label>
+      <div class="auth-actions"><button class="btn primary" type="submit" id="loginBtn">ورود</button><button class="btn ghost" type="button" id="signupBtn">ساخت حساب</button></div>
+    </form>
+    <div id="authMessage" class="message"></div>
+    <p class="tiny">این پنل فعلاً برای ساخت و نگهداری پروفایل و فایل کانفیگ اولیه است؛ اتصال واقعی پس از افزودن سرور فعال می‌شود.</p>
+  </div>
+</div>
+<div id="appView" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">N</div><div><b>NEXUS</b><small>WIREGUARD CONTROL</small></div></div>
+    <div class="side-label">مدیریت</div>
+    <button class="nav active" data-page="overview"><span>◫</span> نمای کلی</button>
+    <button class="nav" data-page="clients"><span>◉</span> کاربران</button>
+    <button class="nav" data-page="settings"><span>⚙</span> تنظیمات سرور</button>
+    <div class="side-bottom"><div class="status-dot"></div><span>پایگاه داده متصل</span><button id="logoutBtn" title="خروج">↪</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">NEXUS / CONTROL CENTER</div><h2 id="pageTitle">نمای کلی</h2></div><div class="user-chip"><span class="avatar">N</span><span id="userEmail">مدیر</span></div></header>
+    <section id="overviewPage" class="page">
+      <div class="hero"><div><div class="eyebrow">WIREGUARD CLIENT MANAGER</div><h1>کنترل اتصال‌ها،<br><em>بدون پیچیدگی.</em></h1><p>پروفایل بساز، سهمیه تعیین کن و فایل کانفیگ را دریافت کن.</p><button class="btn primary" id="heroAdd">＋ ساخت کاربر جدید</button></div><div class="hero-art"><div class="orbit o1"></div><div class="orbit o2"></div><div class="core">N<span>WG</span></div><div class="float-tag">● ENCRYPTED</div></div></div>
+      <div class="stats"><div class="stat"><span>کل کاربران</span><b id="totalCount">۰</b><small>پروفایل ثبت‌شده</small></div><div class="stat"><span>فعال در پنل</span><b id="activeCount">۰</b><small>وضعیت مدیریتی</small></div><div class="stat"><span>حجم تعیین‌شده</span><b id="quotaTotal">۰ GB</b><small>مجموع سهمیه‌ها</small></div><div class="stat"><span>وضعیت سرور</span><b class="pending">متصل نیست</b><small>در انتظار راه‌اندازی</small></div></div>
+      <div class="section-head"><div><h3>آخرین کاربران</h3><p>پروفایل‌های ایجادشده در پنل</p></div><button class="btn ghost small" data-goto="clients">مشاهده همه ←</button></div><div id="recentList" class="client-list"></div>
+      <div class="notice"><span>ⓘ</span><div><b>حالت آماده‌سازی</b><p>کانفیگ‌ها با کلید واقعی کلاینت ساخته می‌شوند، اما تا زمانی که Public Key و Endpoint سرور را در تنظیمات وارد نکنی، اتصال برقرار نخواهد شد.</p></div></div>
+    </section>
+    <section id="clientsPage" class="page hidden">
+      <div class="section-head"><div><h3>کاربران WireGuard</h3><p>ساخت پروفایل، تعیین سهمیه و دریافت کانفیگ</p></div><button class="btn primary" id="addClientBtn">＋ افزودن کاربر</button></div>
+      <div class="toolbar"><input id="searchBox" placeholder="جستجوی نام کاربر..."><span id="clientCountLabel" class="muted"></span></div>
+      <div id="clientList" class="client-list"></div>
+    </section>
+    <section id="settingsPage" class="page hidden">
+      <div class="section-head"><div><h3>تنظیمات سرور</h3><p>این مقادیر بعداً از wg-easy گرفته می‌شوند.</p></div></div>
+      <div class="settings-card"><div class="notice"><span>!</span><div><b>هنوز سرور WireGuard نداری</b><p>در این مرحله فقط اطلاعات سرور را آماده می‌کنیم. آدرس نمونه وارد نکن؛ مقادیر واقعی را بعداً اینجا قرار بده.</p></div></div>
+      <form id="serverForm" class="form-grid"><label>آدرس سرور / دامنه<input id="serverEndpoint" placeholder="vpn.example.com:51820"></label><label>Public Key سرور<input id="serverPublicKey" placeholder="کلید عمومی سرور"></label><label>DNS کلاینت<input id="dnsValue" value="1.1.1.1, 1.0.0.1"></label><label>Allowed IPs<input id="allowedIps" value="0.0.0.0/0, ::/0"></label><div class="form-end"><button class="btn primary">ذخیره تنظیمات</button><span id="settingsMessage" class="muted"></span></div></form></div>
+      <div class="settings-card"><h3>اتصال آینده به wg-easy</h3><p class="muted">پس از داشتن سرور، wg-easy روی همان سرور نصب می‌شود و یک API امن سمت سرور برای همگام‌سازی کاربران، آمار ترافیک و قطع خودکار سهمیه اضافه خواهد شد. اطلاعات محرمانه wg-easy در مرورگر قرار نمی‌گیرد.</p><a href="https://github.com/wg-easy/wg-easy" target="_blank" rel="noopener">مشاهده مخزن wg-easy ↗</a></div>
+    </section>
+  </main>
+</div>
+<div id="clientModal" class="modal hidden"><div class="modal-card"><button class="close" id="closeModal">×</button><div class="eyebrow">NEW CLIENT PROFILE</div><h2>ساخت کاربر جدید</h2><form id="clientForm"><label>نام کاربر<input id="clientName" required maxlength="80" placeholder="مثلاً Ali"></label><div class="form-grid"><label>سهمیه (GB)<input id="clientQuota" type="number" min="0" step="1" value="30" required></label><label>IP کلاینت<input id="clientIp" placeholder="خودکار؛ مثل 10.8.0.2"></label><label>تاریخ انقضا<input id="clientExpiry" type="date"></label><label>یادداشت<input id="clientNote" placeholder="اختیاری"></label></div><p class="tiny">کلید خصوصی فقط در همین مرورگر ساخته می‌شود و در Supabase ذخیره نخواهد شد.</p><button class="btn primary full" id="createBtn">ساخت پروفایل و کانفیگ</button><div id="createMessage" class="message"></div></form></div></div>
+<div id="configModal" class="modal hidden"><div class="modal-card config-card"><button class="close" id="closeConfig">×</button><div class="eyebrow">CLIENT CONFIGURATION</div><h2 id="configTitle">کانفیگ ساخته شد</h2><div id="configStatus" class="notice"></div><div class="qr-wrap"><canvas id="qrCanvas"></canvas></div><textarea id="configText" spellcheck="false"></textarea><div class="auth-actions"><button class="btn primary" id="downloadConfig">دانلود فایل .conf</button><button class="btn ghost" id="copyConfig">کپی کانفیگ</button></div><p class="tiny danger-text">این فایل شامل کلید خصوصی است. آن را محرمانه نگه دار و برای دیگران ارسال نکن.</p></div></div>
+<div id="toast" class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/libsodium-wrappers@0.7.15/dist/browsers-sumo/libsodium-wrappers.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
