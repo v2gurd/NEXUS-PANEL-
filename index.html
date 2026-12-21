@@ -30,7 +30,7 @@
     <button class="nav active" data-page="overview"><span>◫</span> نمای کلی</button>
     <button class="nav" data-page="clients"><span>◉</span> کاربران</button>
     <button class="nav" data-page="settings"><span>⚙</span> تنظیمات سرور</button>
-    <div class="side-bottom"><div class="status-dot"></div><span>پایگاه داده متصل</span><button id="logoutBtn" title="خروج">↪</button></div>
+    <div class="side-bottom"><div class="status-dot"></div><span>حالت آزمایشی محلی</span><button id="logoutBtn" title="خروج">↪</button></div>
   </aside>
   <main class="main">
     <header class="topbar"><div><div class="eyebrow">NEXUS / CONTROL CENTER</div><h2 id="pageTitle">نمای کلی</h2></div><div class="user-chip"><span class="avatar">N</span><span id="userEmail">مدیر</span></div></header>
@@ -53,11 +53,10 @@
     </section>
   </main>
 </div>
-<div id="clientModal" class="modal hidden"><div class="modal-card"><button class="close" id="closeModal">×</button><div class="eyebrow">NEW CLIENT PROFILE</div><h2>ساخت کاربر جدید</h2><form id="clientForm"><label>نام کاربر<input id="clientName" required maxlength="80" placeholder="مثلاً Ali"></label><div class="form-grid"><label>سهمیه (GB)<input id="clientQuota" type="number" min="0" step="1" value="30" required></label><label>IP کلاینت<input id="clientIp" placeholder="خودکار؛ مثل 10.8.0.2"></label><label>تاریخ انقضا<input id="clientExpiry" type="date"></label><label>یادداشت<input id="clientNote" placeholder="اختیاری"></label></div><p class="tiny">کلید خصوصی فقط در همین مرورگر ساخته می‌شود و در Supabase ذخیره نخواهد شد.</p><button class="btn primary full" id="createBtn">ساخت پروفایل و کانفیگ</button><div id="createMessage" class="message"></div></form></div></div>
+<div id="clientModal" class="modal hidden"><div class="modal-card"><button class="close" id="closeModal">×</button><div class="eyebrow">NEW CLIENT PROFILE</div><h2>ساخت کاربر جدید</h2><form id="clientForm"><label>نام کاربر<input id="clientName" required maxlength="80" placeholder="مثلاً Ali"></label><div class="form-grid"><label>سهمیه (GB)<input id="clientQuota" type="number" min="0" step="1" value="30" required></label><label>IP کلاینت<input id="clientIp" placeholder="خودکار؛ مثل 10.8.0.2"></label><label>تاریخ انقضا<input id="clientExpiry" type="date"></label><label>یادداشت<input id="clientNote" placeholder="اختیاری"></label></div><p class="tiny">کلید خصوصی فقط در همین مرورگر ساخته می‌شود و روی سرور ذخیره نمی‌شود.</p><button class="btn primary full" id="createBtn">ساخت پروفایل و کانفیگ</button><div id="createMessage" class="message"></div></form></div></div>
 <div id="configModal" class="modal hidden"><div class="modal-card config-card"><button class="close" id="closeConfig">×</button><div class="eyebrow">CLIENT CONFIGURATION</div><h2 id="configTitle">کانفیگ ساخته شد</h2><div id="configStatus" class="notice"></div><div class="qr-wrap"><canvas id="qrCanvas"></canvas></div><textarea id="configText" spellcheck="false"></textarea><div class="auth-actions"><button class="btn primary" id="downloadConfig">دانلود فایل .conf</button><button class="btn ghost" id="copyConfig">کپی کانفیگ</button></div><p class="tiny danger-text">این فایل شامل کلید خصوصی است. آن را محرمانه نگه دار و برای دیگران ارسال نکن.</p></div></div>
 <div id="toast" class="toast"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/libsodium-wrappers@0.7.15/dist/browsers-sumo/libsodium-wrappers.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
-<script src="config.js"></script><script src="app.js"></script>
+<script src="app.js"></script>
 </body></html>
